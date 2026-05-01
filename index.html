@@ -6,26 +6,11 @@
   <title>FitPro — Seu App de Academia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-  <!-- Supabase SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{
-      --green:#1D9E75;--green-light:#E1F5EE;--green-dark:#085041;
-      --amber:#BA7517;--amber-light:#FAEEDA;
-      --coral:#D85A30;--coral-light:#FAECE7;
-      --blue:#185FA5;--blue-light:#E6F1FB;
-      --purple:#534AB7;--purple-light:#EEEDFE;
-      --gray-bg:#F1EFE8;
-      --card-bg:#ffffff;--page-bg:#f5f5f0;
-      --text:#1a1a1a;--text-muted:#6b6b6b;--border:rgba(0,0,0,0.12);
-    }
-    @media(prefers-color-scheme:dark){:root{
-      --card-bg:#1e1e1e;--page-bg:#141414;--text:#f0f0f0;--text-muted:#a0a0a0;
-      --border:rgba(255,255,255,0.12);--gray-bg:#2a2a2a;
-      --green-light:#0e3d2d;--coral-light:#3d1a0d;--blue-light:#0d2540;
-      --purple-light:#1e1b40;--amber-light:#3d2a05;
-    }}
+    :root{--green:#1D9E75;--green-light:#E1F5EE;--green-dark:#085041;--amber:#BA7517;--amber-light:#FAEEDA;--coral:#D85A30;--coral-light:#FAECE7;--blue:#185FA5;--blue-light:#E6F1FB;--purple:#534AB7;--purple-light:#EEEDFE;--gray-bg:#F1EFE8;--card-bg:#ffffff;--page-bg:#f5f5f0;--text:#1a1a1a;--text-muted:#6b6b6b;--border:rgba(0,0,0,0.12)}
+    @media(prefers-color-scheme:dark){:root{--card-bg:#1e1e1e;--page-bg:#141414;--text:#f0f0f0;--text-muted:#a0a0a0;--border:rgba(255,255,255,0.12);--gray-bg:#2a2a2a;--green-light:#0e3d2d;--coral-light:#3d1a0d;--blue-light:#0d2540;--purple-light:#1e1b40;--amber-light:#3d2a05}}
     html,body{height:100%;background:var(--page-bg);font-family:'DM Sans',sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
     #app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--page-bg);box-shadow:0 0 40px rgba(0,0,0,.08)}
     .screen{display:none;flex-direction:column;min-height:100vh}.screen.active{display:flex}
@@ -52,7 +37,6 @@
     .quick-card-icon{font-size:24px;margin-bottom:8px}.quick-card-label{font-size:13px;font-weight:500;color:var(--text)}.quick-card-sub{font-size:11px;color:var(--text-muted);margin-top:2px}
     .week-dots{display:flex;gap:6px;margin-top:10px}.week-dot{flex:1;height:8px;border-radius:99px;background:var(--gray-bg)}.week-dot.done{background:var(--green)}
     .tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}.tag-green{background:var(--green-light);color:var(--green)}.tag-amber{background:var(--amber-light);color:var(--amber)}
-    /* PLAN SELECTOR */
     .plan-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:none}.plan-scroll::-webkit-scrollbar{display:none}
     .plan-btn{min-width:130px;flex-shrink:0;padding:12px 14px;border-radius:14px;border:2px solid var(--border);background:var(--card-bg);cursor:pointer;font-family:'DM Sans',sans-serif;text-align:left;transition:all .2s;color:var(--text)}
     .plan-btn .plan-icon{font-size:20px;margin-bottom:5px}.plan-btn .plan-name{font-size:13px;font-weight:600}.plan-btn .plan-desc{font-size:10px;color:var(--text-muted);margin-top:2px}
@@ -60,7 +44,6 @@
     .plan-btn.am{border-color:var(--purple);background:var(--purple-light)}.plan-btn.am .plan-name{color:var(--purple)}
     .plan-btn.an{border-color:var(--blue);background:var(--blue-light)}.plan-btn.an .plan-name{color:var(--blue)}
     .plan-btn.ac{border-color:var(--green);background:var(--green-light)}.plan-btn.ac .plan-name{color:var(--green)}
-    /* DAY */
     .day-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none}.day-scroll::-webkit-scrollbar{display:none}
     .day-btn{min-width:58px;padding:10px 6px;border-radius:14px;border:1.5px solid var(--border);background:var(--card-bg);cursor:pointer;font-family:'DM Sans',sans-serif;text-align:center;transition:all .2s;color:var(--text)}.day-btn.active{background:var(--green);border-color:var(--green);color:white}
     .day-btn .day-name{font-size:10px;font-weight:600}.day-btn .day-label{font-size:14px;margin-top:4px}
@@ -74,7 +57,6 @@
     .btn-primary{width:100%;padding:14px;border-radius:14px;background:var(--green);color:white;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;margin-top:8px;transition:all .2s}.btn-primary:active{transform:scale(.98)}
     .btn-outline{padding:12px;border-radius:12px;border:1.5px solid var(--border);background:none;color:var(--text-muted);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .2s}.btn-outline.green{border-color:var(--green);color:var(--green)}
     .action-row{display:flex;gap:8px;margin-top:4px}
-    /* FASTING */
     .fasting-ring{display:flex;flex-direction:column;align-items:center;padding:20px 0}
     .ring-container{position:relative;width:190px;height:190px}.ring-container svg{width:190px;height:190px}
     .ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
@@ -87,7 +69,6 @@
     .fast-stats{display:flex;justify-content:space-around;padding-top:14px;border-top:.5px solid var(--border)}
     .fast-stat-label{font-size:11px;color:var(--text-muted);margin-bottom:3px;text-align:center}.fast-stat-val{font-size:18px;font-weight:600;color:var(--text);text-align:center}
     .tip-box{background:var(--green-light);border-radius:12px;padding:14px;font-size:13px;color:var(--green-dark);line-height:1.7}
-    /* DIET */
     .diet-macro-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
     .macro-card{background:var(--card-bg);border:.5px solid var(--border);border-radius:14px;padding:14px 8px;text-align:center}
     .macro-val{font-size:20px;font-weight:600;color:var(--text)}.macro-unit{font-size:10px;color:var(--text-muted)}.macro-label{font-size:11px;color:var(--text-muted);margin-top:3px}
@@ -98,7 +79,6 @@
     .dpc-icon{font-size:22px;flex-shrink:0}.dpc-info{flex:1}.dpc-title{font-size:13px;font-weight:600}.dpc-sub{font-size:11px;opacity:.75;margin-top:1px}
     .dpc-check{width:22px;height:22px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;transition:all .2s}.dpc-check.checked{background:currentColor}.dpc-check.checked::after{content:'✓';color:white;font-size:11px}
     .diet-plan-card.dp{background:var(--coral-light);color:var(--coral)}.diet-plan-card.dm{background:var(--purple-light);color:var(--purple)}.diet-plan-card.dn{background:var(--blue-light);color:var(--blue)}.diet-plan-card.dc{background:var(--green-light);color:var(--green)}.diet-plan-card.selected{border-color:currentColor}
-    /* BIO */
     .biometrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
     .biometric-card{background:var(--card-bg);border:.5px solid var(--border);border-radius:14px;padding:14px}
     .biometric-label{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
@@ -106,45 +86,41 @@
     .progress-bar-wrap{background:var(--gray-bg);border-radius:99px;height:7px;overflow:hidden}.progress-bar-fill{height:100%;border-radius:99px;background:var(--green);transition:width .4s}
     .history-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:.5px solid var(--border)}.history-row:last-child{border-bottom:none}
     .history-date{font-size:12px;color:var(--text-muted)}.history-vals{font-size:13px;font-weight:500;color:var(--text)}
-    /* RANKING */
     .ranking-week{text-align:center;padding:12px 0 16px;border-bottom:.5px solid var(--border);margin-bottom:14px}
     .ranking-week-label{font-size:12px;color:var(--text-muted);margin-bottom:4px}
     .ranking-week-val{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--text);letter-spacing:.5px}
     .rank-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:.5px solid var(--border)}.rank-item:last-child{border-bottom:none}
     .rank-pos{font-family:'Bebas Neue',sans-serif;font-size:22px;width:32px;text-align:center;flex-shrink:0}
     .rank-pos.gold{color:#F59E0B}.rank-pos.silver{color:#9CA3AF}.rank-pos.bronze{color:#B45309}
-    .rank-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--border);flex-shrink:0;background:var(--gray-bg);display:flex;align-items:center;justify-content:center;font-size:18px}
+    .rank-avatar{width:44px;height:44px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;background:var(--gray-bg);display:flex;align-items:center;justify-content:center;font-size:18px}
     .rank-info{flex:1}.rank-name{font-size:14px;font-weight:600;color:var(--text)}.rank-days{font-size:12px;color:var(--text-muted);margin-top:1px}
     .rank-likes{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:var(--text-muted)}
-    /* CHECK-IN FEED */
     .checkin-card{background:var(--card-bg);border:.5px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px}
     .checkin-header{display:flex;align-items:center;gap:10px;padding:12px 14px}
-    .checkin-avatar{width:38px;height:38px;border-radius:50%;background:var(--gray-bg);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;overflow:hidden}
-    .checkin-avatar img{width:100%;height:100%;object-fit:cover}
+    .checkin-avatar{width:38px;height:38px;border-radius:50%;background:var(--gray-bg);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
     .checkin-name{font-size:14px;font-weight:600;color:var(--text)}.checkin-time{font-size:11px;color:var(--text-muted)}
     .checkin-photo{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
     .checkin-photo-placeholder{width:100%;aspect-ratio:4/3;background:var(--gray-bg);display:flex;align-items:center;justify-content:center;font-size:48px}
     .checkin-footer{display:flex;align-items:center;justify-content:space-between;padding:12px 14px}
     .like-btn{display:flex;align-items:center;gap:6px;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text-muted);padding:6px 10px;border-radius:10px;transition:all .2s}
     .like-btn.liked{color:var(--coral);background:var(--coral-light)}
-    .like-btn:active{transform:scale(.95)}
     .checkin-days-badge{background:var(--green-light);color:var(--green);font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px}
-    /* CHECK-IN WEEK GRID */
     .checkin-week{display:flex;gap:6px;margin-bottom:14px}
     .cw-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
     .cw-day-label{font-size:9px;font-weight:600;color:var(--text-muted)}
-    .cw-dot{width:100%;aspect-ratio:1;border-radius:8px;background:var(--gray-bg);border:1.5px solid var(--border);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:14px}
+    .cw-dot{width:100%;aspect-ratio:1;border-radius:8px;background:var(--gray-bg);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
     .cw-dot.checked{background:var(--green);border-color:var(--green)}
     /* AUTH */
     .auth-container{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;padding:24px}
     .auth-logo{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--green);letter-spacing:2px;margin-bottom:8px}
     .auth-sub{font-size:14px;color:var(--text-muted);margin-bottom:32px;text-align:center}
     .auth-card{background:var(--card-bg);border:.5px solid var(--border);border-radius:20px;padding:24px;width:100%;max-width:380px}
-    .auth-title{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--text);margin-bottom:16px;letter-spacing:.5px}
-    .auth-tabs{display:flex;gap:0;margin-bottom:20px;border-radius:10px;overflow:hidden;border:.5px solid var(--border)}
+    .auth-tabs{display:flex;margin-bottom:20px;border-radius:10px;overflow:hidden;border:.5px solid var(--border)}
     .auth-tab{flex:1;padding:10px;text-align:center;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;background:none;border:none;color:var(--text-muted);transition:all .2s}
     .auth-tab.active{background:var(--green);color:white}
-    .auth-error{background:var(--coral-light);color:var(--coral);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:none}
+    .auth-msg{border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:none;text-align:center}
+    .auth-msg.error{background:var(--coral-light);color:var(--coral)}
+    .auth-msg.loading{background:var(--green-light);color:var(--green)}
     /* MODAL */
     .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:flex-end;justify-content:center}.modal-overlay.open{display:flex}
     .modal-sheet{background:var(--card-bg);border-radius:22px 22px 0 0;width:100%;max-width:430px;max-height:88vh;overflow-y:auto;padding:20px 20px 36px;animation:slideUp .25s ease}
@@ -152,25 +128,23 @@
     .modal-handle{width:36px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 18px}
     .modal-title{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--text);margin-bottom:16px;letter-spacing:.5px}
     .form-group{margin-bottom:12px}.form-label{font-size:12px;color:var(--text-muted);margin-bottom:5px;display:block}
-    .form-input{width:100%;padding:11px 12px;border-radius:11px;border:.5px solid var(--border);font-size:14px;background:var(--page-bg);color:var(--text);font-family:'DM Sans',sans-serif}.form-input:focus{outline:none;border-color:var(--green)}
+    .form-input{width:100%;padding:11px 12px;border-radius:11px;border:.5px solid var(--border);font-size:16px;background:var(--page-bg);color:var(--text);font-family:'DM Sans',sans-serif;-webkit-appearance:none;appearance:none}
+    .form-input:focus{outline:none;border-color:var(--green)}
     .form-select{width:100%;padding:11px 12px;border-radius:11px;border:.5px solid var(--border);font-size:14px;background:var(--page-bg);color:var(--text);font-family:'DM Sans',sans-serif}
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .photo-upload-area{border:2px dashed var(--border);border-radius:14px;padding:24px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:12px}
-    .photo-upload-area:hover{border-color:var(--green);background:var(--green-light)}
     .photo-upload-area input{display:none}
     .photo-preview{width:100%;border-radius:12px;margin-bottom:12px;display:none}
     .empty-state{text-align:center;padding:28px 16px;color:var(--text-muted)}.empty-icon{font-size:36px;margin-bottom:8px}.empty-text{font-size:14px;line-height:1.6}
     .loading{text-align:center;padding:32px;color:var(--text-muted);font-size:14px}
     .spinner{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 10px}
     @keyframes spin{to{transform:rotate(360deg)}}
-    .user-menu{display:flex;align-items:center;gap:8px}
-    .user-avatar{width:34px;height:34px;border-radius:50%;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;cursor:pointer;border:2px solid var(--green)}
   </style>
 </head>
 <body>
 <div id="app">
 
-<!-- ====== AUTH SCREEN ====== -->
+<!-- AUTH -->
 <div id="screen-auth" class="screen active" style="background:var(--page-bg)">
   <div class="auth-container">
     <div class="auth-logo">FitPro</div>
@@ -180,25 +154,23 @@
         <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Entrar</button>
         <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Criar conta</button>
       </div>
-      <div id="auth-error" class="auth-error"></div>
-      <!-- Login -->
+      <div id="auth-msg" class="auth-msg"></div>
       <div id="form-login">
-        <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" id="login-email" type="email" placeholder="seu@email.com"></div>
-        <div class="form-group"><label class="form-label">Senha</label><input class="form-input" id="login-pass" type="password" placeholder="••••••••"></div>
+        <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" id="login-email" type="email" placeholder="seu@email.com" autocomplete="email"></div>
+        <div class="form-group"><label class="form-label">Senha</label><input class="form-input" id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
         <button class="btn-primary" onclick="doLogin()">Entrar</button>
       </div>
-      <!-- Signup -->
       <div id="form-signup" style="display:none">
-        <div class="form-group"><label class="form-label">Nome de usuário</label><input class="form-input" id="su-username" type="text" placeholder="Ex: maria_fit" maxlength="20"></div>
-        <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" id="su-email" type="email" placeholder="seu@email.com"></div>
-        <div class="form-group"><label class="form-label">Senha</label><input class="form-input" id="su-pass" type="password" placeholder="Mínimo 6 caracteres"></div>
+        <div class="form-group"><label class="form-label">Nome de usuário</label><input class="form-input" id="su-username" type="text" placeholder="Ex: maria_fit" maxlength="20" autocomplete="username"></div>
+        <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" id="su-email" type="email" placeholder="seu@email.com" autocomplete="email"></div>
+        <div class="form-group"><label class="form-label">Senha</label><input class="form-input" id="su-pass" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password"></div>
         <button class="btn-primary" onclick="doSignup()">Criar conta</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ====== HOME ====== -->
+<!-- HOME -->
 <div id="screen-home" class="screen">
   <div class="content">
     <div class="home-hero">
@@ -225,10 +197,7 @@
       <div class="card-title">Progresso desta semana</div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:14px;font-weight:500" id="home-progress-label">0 de 6 treinos</span><span class="tag tag-green" id="home-progress-pct">0%</span></div>
       <div class="progress-bar-wrap"><div class="progress-bar-fill" id="home-progress-bar" style="width:0%"></div></div>
-      <div class="week-dots" id="home-week-dots">
-        <div class="week-dot"></div><div class="week-dot"></div><div class="week-dot"></div>
-        <div class="week-dot"></div><div class="week-dot"></div><div class="week-dot"></div>
-      </div>
+      <div class="week-dots" id="home-week-dots"><div class="week-dot"></div><div class="week-dot"></div><div class="week-dot"></div><div class="week-dot"></div><div class="week-dot"></div><div class="week-dot"></div></div>
     </div>
   </div>
   <nav class="nav-bar">
@@ -240,12 +209,9 @@
   </nav>
 </div>
 
-<!-- ====== TREINO ====== -->
+<!-- TREINO -->
 <div id="screen-treino" class="screen">
-  <div class="header">
-    <div><div class="header-title">Treino</div><div class="header-sub" id="treino-plan-sub">Plano: Perda de peso</div></div>
-    <button class="back-btn" onclick="goTo('home')">←</button>
-  </div>
+  <div class="header"><div><div class="header-title">Treino</div><div class="header-sub" id="treino-plan-sub">Plano: Perda de peso</div></div><button class="back-btn" onclick="goTo('home')">←</button></div>
   <div class="content">
     <div class="plan-scroll">
       <div class="plan-btn ap" onclick="selectWorkoutPlan('perda',this)"><div class="plan-icon">🔥</div><div class="plan-name">Perda de peso</div><div class="plan-desc">Queima calórica</div></div>
@@ -261,18 +227,13 @@
       <button class="day-btn" onclick="setDay(this,'sexta','Posteriores')"><div class="day-name">SEX</div><div class="day-label">🦶</div></button>
       <button class="day-btn" onclick="setDay(this,'sabado','Ombro + Abdominal')"><div class="day-name">SÁB</div><div class="day-label">🎯</div></button>
     </div>
-    <div class="treino-header">
-      <div class="treino-title" id="treino-day-title">Quadríceps</div>
-      <span class="tag tag-amber" id="phase-tag">Fase A</span>
-    </div>
+    <div class="treino-header"><div class="treino-title" id="treino-day-title">Quadríceps</div><span class="tag tag-amber" id="phase-tag">Fase A</span></div>
     <div class="card" id="exercise-list"></div>
     <div id="plan-actions" class="action-row">
       <button class="btn-outline green" onclick="togglePhase()">🔄 Trocar Fase (30d)</button>
       <button class="btn-outline" onclick="resetExercises()">↺ Reiniciar</button>
     </div>
-    <div id="custom-actions" style="display:none">
-      <button class="btn-primary" onclick="openModal('modal-add-ex')">+ Adicionar exercício</button>
-    </div>
+    <div id="custom-actions" style="display:none"><button class="btn-primary" onclick="openModal('modal-add-ex')">+ Adicionar exercício</button></div>
   </div>
   <nav class="nav-bar">
     <button class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span>Início</button>
@@ -283,12 +244,9 @@
   </nav>
 </div>
 
-<!-- ====== JEJUM ====== -->
+<!-- JEJUM -->
 <div id="screen-jejum" class="screen">
-  <div class="header">
-    <div><div class="header-title">Jejum</div><div class="header-sub">Cronômetro de jejum intermitente</div></div>
-    <button class="back-btn" onclick="goTo('home')">←</button>
-  </div>
+  <div class="header"><div><div class="header-title">Jejum</div><div class="header-sub">Cronômetro de jejum intermitente</div></div><button class="back-btn" onclick="goTo('home')">←</button></div>
   <div class="content">
     <div class="card"><div class="card-title">Protocolo</div>
       <div class="fast-presets">
@@ -323,12 +281,9 @@
   </nav>
 </div>
 
-<!-- ====== DIETA ====== -->
+<!-- DIETA -->
 <div id="screen-dieta" class="screen">
-  <div class="header">
-    <div><div class="header-title">Dieta</div><div class="header-sub" id="dieta-sub">Plano: Perda de peso</div></div>
-    <button class="back-btn" onclick="goTo('home')">←</button>
-  </div>
+  <div class="header"><div><div class="header-title">Dieta</div><div class="header-sub" id="dieta-sub">Plano: Perda de peso</div></div><button class="back-btn" onclick="goTo('home')">←</button></div>
   <div class="content">
     <div class="card" style="padding:14px">
       <div class="card-title">Selecionar plano</div>
@@ -342,9 +297,7 @@
       <div class="macro-card"><div class="macro-val" id="m-prot">130g</div><div class="macro-unit"></div><div class="macro-label">Proteína</div></div>
       <div class="macro-card"><div class="macro-val" id="m-carb">140g</div><div class="macro-unit"></div><div class="macro-label">Carboidrato</div></div>
     </div>
-    <div id="custom-macro-btn" style="display:none;margin-bottom:12px">
-      <button class="btn-outline green" style="width:100%;padding:12px" onclick="openModal('modal-macros')">⚙️ Editar calorias e macros</button>
-    </div>
+    <div id="custom-macro-btn" style="display:none;margin-bottom:12px"><button class="btn-outline green" style="width:100%;padding:12px" onclick="openModal('modal-macros')">⚙️ Editar calorias e macros</button></div>
     <div class="card" id="meal-list"></div>
     <button class="btn-primary" onclick="openModal('modal-meal')">+ Adicionar refeição</button>
   </div>
@@ -357,31 +310,19 @@
   </nav>
 </div>
 
-<!-- ====== RANKING ====== -->
+<!-- RANKING -->
 <div id="screen-ranking" class="screen">
-  <div class="header">
-    <div><div class="header-title">Ranking</div><div class="header-sub">Semana atual · reseta todo domingo</div></div>
-    <button class="back-btn" onclick="goTo('home')">←</button>
-  </div>
+  <div class="header"><div><div class="header-title">Ranking</div><div class="header-sub">Semana atual · reseta todo domingo</div></div><button class="back-btn" onclick="goTo('home')">←</button></div>
   <div class="content">
-
-    <!-- Check-in da semana -->
     <div class="card">
       <div class="card-title">Minha semana</div>
       <div class="checkin-week" id="my-week-grid"></div>
       <button class="btn-primary" style="margin-top:4px" onclick="openModal('modal-checkin')">📸 Registrar treino de hoje</button>
     </div>
-
-    <!-- Ranking -->
     <div class="card">
-      <div class="ranking-week">
-        <div class="ranking-week-label">🏆 Placar da semana</div>
-        <div class="ranking-week-val" id="ranking-week-label">Carregando...</div>
-      </div>
+      <div class="ranking-week"><div class="ranking-week-label">🏆 Placar da semana</div><div class="ranking-week-val" id="ranking-week-label">Carregando...</div></div>
       <div id="ranking-list"><div class="loading"><div class="spinner"></div>Carregando ranking...</div></div>
     </div>
-
-    <!-- Feed de fotos -->
     <div style="margin-bottom:8px;font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px">Fotos da semana</div>
     <div id="checkin-feed"><div class="loading"><div class="spinner"></div>Carregando fotos...</div></div>
   </div>
@@ -395,7 +336,6 @@
 </div>
 
 <!-- MODAIS -->
-<!-- Check-in com foto -->
 <div class="modal-overlay" id="modal-checkin" onclick="closeModal(event,'modal-checkin')">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
@@ -409,8 +349,6 @@
     <button class="btn-primary" onclick="doCheckin()">✅ Registrar presença</button>
   </div>
 </div>
-
-<!-- Adicionar exercício -->
 <div class="modal-overlay" id="modal-add-ex" onclick="closeModal(event,'modal-add-ex')">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
@@ -431,8 +369,6 @@
     <button class="btn-primary" onclick="addCustomEx()">Adicionar exercício</button>
   </div>
 </div>
-
-<!-- Refeição -->
 <div class="modal-overlay" id="modal-meal" onclick="closeModal(event,'modal-meal')">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
@@ -446,8 +382,6 @@
     <button class="btn-primary" onclick="addMeal()">Adicionar refeição</button>
   </div>
 </div>
-
-<!-- Macros custom -->
 <div class="modal-overlay" id="modal-macros" onclick="closeModal(event,'modal-macros')">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
@@ -460,8 +394,6 @@
     <button class="btn-primary" onclick="saveMacros()">Salvar macros</button>
   </div>
 </div>
-
-<!-- Bio -->
 <div class="modal-overlay" id="modal-bio" onclick="closeModal(event,'modal-bio')">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
@@ -481,83 +413,95 @@
 </div><!-- #app -->
 
 <script>
-// ============================================================
-// SUPABASE — substitua com suas credenciais
-// ============================================================
-const SUPABASE_URL  = 'https://bvkwpdpqhlnlcqekekcy.supabase.co';       // ex: https://xyzabc.supabase.co
-const SUPABASE_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2a3dwZHBxaGxubGNxZWtla2N5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc1OTM3MTcsImV4cCI6MjA5MzE2OTcxN30.ivRgr0zoK9Ywv0jzMAx4suNtFFulwrzFGOwehDAe4BE';      // anon public key
+// ===== SUPABASE — suas credenciais =====
+const SUPABASE_URL='https://bvkwpdpqhlnlcqekekcy.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2a3dwZHBxaGxubGNxZWtla2N5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc1OTM3MTcsImV4cCI6MjA5MzE2OTcxN30.ivRgr0zoK9Ywv0jzMAx4suNtFFulwrzFGOwehDAe4BE';
+const {createClient}=supabase;
+const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const { createClient } = supabase;
-const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-// ============================================================
-// ESTADO
-// ============================================================
-let currentUser = null;
-let currentProfile = null;
-let wPlan='perda', currentDay='segunda', phase='A', checked={};
-let dPlan='perda', customMeals=[], cMacros={kcal:0,prot:'0g',carb:'0g'};
+// ===== ESTADO =====
+let currentUser=null,currentProfile=null;
+let wPlan='perda',currentDay='segunda',phase='A',checked={};
+let dPlan='perda',customMeals=[],cMacros={kcal:0,prot:'0g',carb:'0g'};
 let cWorkouts={segunda:[],terca:[],quarta:[],quinta:[],sexta:[],sabado:[]};
 let fastActive=false,fastStart=null,fastIntvl=null,fastGoal=16,fastWin=8,fastCount=0;
-let myCheckins=[], allCheckins=[], myLikes=new Set();
-let selectedPhotoFile=null;
+let myCheckins=[],allCheckins=[],myLikes=new Set(),selectedPhotoFile=null;
 
-// ============================================================
-// UTILS
-// ============================================================
+// ===== UTILS =====
 function getWeekStart(){
-  const d=new Date();
-  const day=d.getDay(); // 0=dom
-  const diff=day===0?-6:1-day; // segunda = dia 1
-  const mon=new Date(d);
-  mon.setDate(d.getDate()+diff);
-  return mon.toISOString().split('T')[0];
+  const d=new Date(),day=d.getDay(),diff=day===0?-6:1-day,mon=new Date(d);
+  mon.setDate(d.getDate()+diff);return mon.toISOString().split('T')[0];
 }
-
 function formatRelTime(ts){
   const diff=(Date.now()-new Date(ts))/1000;
-  if(diff<60)return 'agora';
-  if(diff<3600)return Math.floor(diff/60)+'min atrás';
-  if(diff<86400)return Math.floor(diff/3600)+'h atrás';
-  return Math.floor(diff/86400)+'d atrás';
+  if(diff<60)return 'agora';if(diff<3600)return Math.floor(diff/60)+'min atrás';
+  if(diff<86400)return Math.floor(diff/3600)+'h atrás';return Math.floor(diff/86400)+'d atrás';
 }
 
-function showError(msg){
-  const el=document.getElementById('auth-error');
-  el.textContent=msg;el.style.display='block';
-  setTimeout(()=>el.style.display='none',4000);
+// ===== MENSAGENS AUTH =====
+function showMsg(msg,type='error'){
+  const el=document.getElementById('auth-msg');
+  el.textContent=msg;el.className='auth-msg '+type;el.style.display='block';
+  if(type==='error')setTimeout(()=>el.style.display='none',4000);
+}
+function hideMsg(){document.getElementById('auth-msg').style.display='none';}
+
+// ===== NAVEGAR PARA HOME (corrigido para Safari iOS) =====
+function enterApp(){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-home').classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nav-item')[0].classList.add('active');
+  initApp();
+  hideMsg();
 }
 
-// ============================================================
-// AUTH
-// ============================================================
+// ===== AUTH =====
 function switchAuthTab(tab){
   document.getElementById('tab-login').classList.toggle('active',tab==='login');
   document.getElementById('tab-signup').classList.toggle('active',tab==='signup');
   document.getElementById('form-login').style.display=tab==='login'?'block':'none';
   document.getElementById('form-signup').style.display=tab==='signup'?'block':'none';
+  hideMsg();
 }
 
+// ===== LOGIN — corrigido para Safari iOS =====
 async function doLogin(){
   const email=document.getElementById('login-email').value.trim();
   const pass=document.getElementById('login-pass').value;
-  if(!email||!pass){showError('Preencha e-mail e senha.');return;}
-  const {error}=await sb.auth.signInWithPassword({email,password:pass});
-  if(error)showError(error.message);
+  if(!email||!pass){showMsg('Preencha e-mail e senha.');return;}
+  showMsg('Entrando...','loading');
+  try{
+    const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
+    if(error){showMsg(error.message);return;}
+    if(data?.user){
+      currentUser=data.user;
+      const {data:prof}=await sb.from('profiles').select('*').eq('id',currentUser.id).single();
+      currentProfile=prof;
+      enterApp();
+    }
+  }catch(e){showMsg('Erro ao conectar. Tente novamente.');}
 }
 
+// ===== CADASTRO — corrigido para Safari iOS =====
 async function doSignup(){
   const username=document.getElementById('su-username').value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
   const email=document.getElementById('su-email').value.trim();
   const pass=document.getElementById('su-pass').value;
-  if(!username||!email||!pass){showError('Preencha todos os campos.');return;}
-  if(pass.length<6){showError('Senha com mínimo 6 caracteres.');return;}
-  const {data,error}=await sb.auth.signUp({email,password:pass});
-  if(error){showError(error.message);return;}
-  if(data.user){
-    const {error:pe}=await sb.from('profiles').insert({id:data.user.id,username});
-    if(pe){showError('Usuário já existe ou erro ao criar perfil.');return;}
-  }
+  if(!username||!email||!pass){showMsg('Preencha todos os campos.');return;}
+  if(pass.length<6){showMsg('Senha com mínimo 6 caracteres.');return;}
+  showMsg('Criando conta...','loading');
+  try{
+    const {data,error}=await sb.auth.signUp({email,password:pass});
+    if(error){showMsg(error.message);return;}
+    if(data?.user){
+      const {error:pe}=await sb.from('profiles').insert({id:data.user.id,username});
+      if(pe){showMsg('Nome de usuário já existe. Tente outro.');return;}
+      currentUser=data.user;
+      currentProfile={id:data.user.id,username};
+      enterApp();
+    }
+  }catch(e){showMsg('Erro ao criar conta. Tente novamente.');}
 }
 
 async function doLogout(){
@@ -567,22 +511,7 @@ async function doLogout(){
   document.getElementById('screen-auth').classList.add('active');
 }
 
-// ============================================================
-// INIT após login
-// ============================================================
-sb.auth.onAuthStateChange(async(event,session)=>{
-  if(session?.user){
-    currentUser=session.user;
-    // Carrega perfil
-    const {data}=await sb.from('profiles').select('*').eq('id',currentUser.id).single();
-    currentProfile=data;
-    // Vai para home
-    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-    document.getElementById('screen-home').classList.add('active');
-    initApp();
-  }
-});
-
+// ===== INIT =====
 function initApp(){
   renderEx();renderMeals();
   const dk=['domingo','segunda','terca','quarta','quinta','sexta','sabado'];
@@ -593,9 +522,7 @@ function initApp(){
   document.getElementById('home-today-muscle').textContent=ms[dk[ti]]||'Descanso';
 }
 
-// ============================================================
-// NAVEGAÇÃO
-// ============================================================
+// ===== NAVEGAÇÃO =====
 function goTo(s){
   document.querySelectorAll('.screen').forEach(e=>e.classList.remove('active'));
   document.getElementById('screen-'+s).classList.add('active');
@@ -614,92 +541,61 @@ function setGoal(g,btn){
   document.getElementById('home-diet-kcal').textContent={perda:'1.640',massa:'2.800',manutencao:'2.100'}[g]+' kcal/dia';
 }
 
-// ============================================================
-// RANKING
-// ============================================================
+// ===== RANKING =====
 async function loadRanking(){
   const ws=getWeekStart();
-  // Label da semana
-  const d=new Date(ws+'T12:00:00');
-  const end=new Date(d);end.setDate(d.getDate()+5);
+  const d=new Date(ws+'T12:00:00'),end=new Date(d);end.setDate(d.getDate()+5);
   const fmt=dt=>dt.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
   document.getElementById('ranking-week-label').textContent=`${fmt(d)} — ${fmt(end)}`;
-
-  // Busca check-ins da semana
   const {data:checkins}=await sb.from('checkins').select('*').eq('week_start',ws).order('checked_at',{ascending:false});
   allCheckins=checkins||[];
-
-  // Busca likes do usuário atual
   const {data:likes}=await sb.from('likes').select('checkin_id').eq('user_id',currentUser.id);
   myLikes=new Set((likes||[]).map(l=>l.checkin_id));
-
-  // Meus check-ins desta semana
   myCheckins=allCheckins.filter(c=>c.user_id===currentUser.id);
-  renderMyWeek();
-  renderRankingList();
-  renderFeed();
-  updateHomeProgress();
+  renderMyWeek();renderRankingList();renderFeed();updateHomeProgress();
 }
 
 function renderMyWeek(){
   const days=['SEG','TER','QUA','QUI','SEX','SÁB'];
   const ws=new Date(getWeekStart()+'T12:00:00');
-  const grid=document.getElementById('my-week-grid');
-  grid.innerHTML=days.map((d,i)=>{
-    const dayDate=new Date(ws);dayDate.setDate(ws.getDate()+i);
-    const dateStr=dayDate.toISOString().split('T')[0];
-    const done=myCheckins.some(c=>c.checked_at.startsWith(dateStr));
-    return `<div class="cw-day"><div class="cw-day-label">${d}</div><div class="cw-dot${done?' checked':''}">  ${done?'✓':''}</div></div>`;
+  document.getElementById('my-week-grid').innerHTML=days.map((d,i)=>{
+    const dd=new Date(ws);dd.setDate(ws.getDate()+i);
+    const ds=dd.toISOString().split('T')[0];
+    const done=myCheckins.some(c=>c.checked_at.startsWith(ds));
+    return `<div class="cw-day"><div class="cw-day-label">${d}</div><div class="cw-dot${done?' checked':''}"> ${done?'✓':''}</div></div>`;
   }).join('');
 }
 
 function renderRankingList(){
-  // Agrupa por usuário: conta check-ins + total de likes recebidos
   const byUser={};
   for(const c of allCheckins){
     if(!byUser[c.user_id])byUser[c.user_id]={username:c.username,days:0,likes:0};
     byUser[c.user_id].days++;
   }
-  // Busca likes de todos os check-ins
   const ids=allCheckins.map(c=>c.id);
   if(!ids.length){document.getElementById('ranking-list').innerHTML='<div class="empty-state"><div class="empty-icon">🏆</div><div class="empty-text">Nenhum check-in esta semana ainda.<br>Seja o primeiro!</div></div>';return;}
-
   sb.from('likes').select('checkin_id').in('checkin_id',ids).then(({data:lk})=>{
-    for(const l of (lk||[])){
-      const c=allCheckins.find(x=>x.id===l.checkin_id);
-      if(c&&byUser[c.user_id])byUser[c.user_id].likes++;
-    }
+    for(const l of (lk||[])){const c=allCheckins.find(x=>x.id===l.checkin_id);if(c&&byUser[c.user_id])byUser[c.user_id].likes++;}
     const sorted=Object.values(byUser).sort((a,b)=>b.days-a.days||b.likes-a.likes);
-    const medals=['🥇','🥈','🥉'];
-    const posClass=['gold','silver','bronze'];
+    const medals=['🥇','🥈','🥉'],posClass=['gold','silver','bronze'];
     document.getElementById('ranking-list').innerHTML=sorted.slice(0,10).map((u,i)=>`
       <div class="rank-item">
         <div class="rank-pos ${posClass[i]||''}">${medals[i]||i+1}</div>
         <div class="rank-avatar">🏃</div>
-        <div class="rank-info">
-          <div class="rank-name">@${u.username}</div>
-          <div class="rank-days">${u.days} dia${u.days!==1?'s':''} na academia</div>
-        </div>
+        <div class="rank-info"><div class="rank-name">@${u.username}</div><div class="rank-days">${u.days} dia${u.days!==1?'s':''} na academia</div></div>
         <div class="rank-likes">❤️ ${u.likes}</div>
       </div>`).join('');
   });
 }
 
 function renderFeed(){
-  if(!allCheckins.length){
-    document.getElementById('checkin-feed').innerHTML='<div class="empty-state"><div class="empty-icon">📸</div><div class="empty-text">Nenhuma foto postada ainda.<br>Registre o seu treino!</div></div>';
-    return;
-  }
+  if(!allCheckins.length){document.getElementById('checkin-feed').innerHTML='<div class="empty-state"><div class="empty-icon">📸</div><div class="empty-text">Nenhuma foto postada ainda.<br>Registre o seu treino!</div></div>';return;}
   document.getElementById('checkin-feed').innerHTML=allCheckins.map(c=>{
-    const liked=myLikes.has(c.id);
-    const likeCount=c.like_count||0;
+    const liked=myLikes.has(c.id),likeCount=c.like_count||0;
     return `<div class="checkin-card">
       <div class="checkin-header">
         <div class="checkin-avatar">🏃</div>
-        <div style="flex:1">
-          <div class="checkin-name">@${c.username}</div>
-          <div class="checkin-time">${formatRelTime(c.checked_at)}</div>
-        </div>
+        <div style="flex:1"><div class="checkin-name">@${c.username}</div><div class="checkin-time">${formatRelTime(c.checked_at)}</div></div>
         <span class="checkin-days-badge">${myCheckins.filter(x=>x.user_id===c.user_id).length}d ✓</span>
       </div>
       ${c.photo_url?`<img class="checkin-photo" src="${c.photo_url}" alt="Foto do treino" loading="lazy"/>`:'<div class="checkin-photo-placeholder">🏋️</div>'}
@@ -713,7 +609,7 @@ function renderFeed(){
   }).join('');
 }
 
-async function toggleLike(checkinId, ownerId){
+async function toggleLike(checkinId,ownerId){
   if(ownerId===currentUser.id){alert('Você não pode curtir o próprio check-in!');return;}
   const btn=document.getElementById('like-btn-'+checkinId);
   const countEl=document.getElementById('like-count-'+checkinId);
@@ -721,29 +617,20 @@ async function toggleLike(checkinId, ownerId){
   if(wasLiked){
     await sb.from('likes').delete().eq('user_id',currentUser.id).eq('checkin_id',checkinId);
     myLikes.delete(checkinId);
-    btn.className='like-btn';
-    btn.innerHTML='🤍 <span id="like-count-'+checkinId+'">'+(parseInt(countEl.textContent)-1)+'</span>';
-  } else {
+    btn.className='like-btn';btn.innerHTML='🤍 <span id="like-count-'+checkinId+'">'+(parseInt(countEl.textContent)-1)+'</span>';
+  }else{
     await sb.from('likes').insert({user_id:currentUser.id,checkin_id:checkinId});
     myLikes.add(checkinId);
-    btn.className='like-btn liked';
-    btn.innerHTML='❤️ <span id="like-count-'+checkinId+'">'+(parseInt(countEl.textContent)+1)+'</span>';
+    btn.className='like-btn liked';btn.innerHTML='❤️ <span id="like-count-'+checkinId+'">'+(parseInt(countEl.textContent)+1)+'</span>';
   }
 }
 
-// ============================================================
-// CHECK-IN
-// ============================================================
+// ===== CHECK-IN =====
 function previewPhoto(input){
-  const file=input.files[0];
-  if(!file)return;
+  const file=input.files[0];if(!file)return;
   selectedPhotoFile=file;
   const reader=new FileReader();
-  reader.onload=e=>{
-    const img=document.getElementById('photo-preview');
-    img.src=e.target.result;img.style.display='block';
-    document.getElementById('upload-placeholder').style.display='none';
-  };
+  reader.onload=e=>{const img=document.getElementById('photo-preview');img.src=e.target.result;img.style.display='block';document.getElementById('upload-placeholder').style.display='none';};
   reader.readAsDataURL(file);
 }
 
@@ -751,36 +638,17 @@ async function doCheckin(){
   if(!currentProfile){alert('Perfil não encontrado. Faça login novamente.');return;}
   const msg=document.getElementById('checkin-msg').value.trim();
   const ws=getWeekStart();
-
-  // Verifica se já fez check-in hoje
   const today=new Date().toISOString().split('T')[0];
-  if(myCheckins.some(c=>c.checked_at.startsWith(today))){
-    alert('Você já registrou presença hoje! Volte amanhã 💪');
-    closeModal(null,'modal-checkin');return;
-  }
-
+  if(myCheckins.some(c=>c.checked_at.startsWith(today))){alert('Você já registrou presença hoje! Volte amanhã 💪');closeModal(null,'modal-checkin');return;}
   let photoUrl=null;
   if(selectedPhotoFile){
     const ext=selectedPhotoFile.name.split('.').pop();
     const path=`${currentUser.id}/${Date.now()}.${ext}`;
     const {error:upErr}=await sb.storage.from('checkin-photos').upload(path,selectedPhotoFile);
-    if(!upErr){
-      const {data:urlData}=sb.storage.from('checkin-photos').getPublicUrl(path);
-      photoUrl=urlData.publicUrl;
-    }
+    if(!upErr){const {data:urlData}=sb.storage.from('checkin-photos').getPublicUrl(path);photoUrl=urlData.publicUrl;}
   }
-
-  const {error}=await sb.from('checkins').insert({
-    user_id:currentUser.id,
-    username:currentProfile.username,
-    photo_url:photoUrl,
-    message:msg||null,
-    week_start:ws,
-  });
-
+  const {error}=await sb.from('checkins').insert({user_id:currentUser.id,username:currentProfile.username,photo_url:photoUrl,message:msg||null,week_start:ws});
   if(error){alert('Erro ao registrar. Tente novamente.');return;}
-
-  // Reset
   selectedPhotoFile=null;
   document.getElementById('photo-preview').style.display='none';
   document.getElementById('upload-placeholder').style.display='block';
@@ -791,8 +659,7 @@ async function doCheckin(){
 }
 
 function updateHomeProgress(){
-  const count=myCheckins.length;
-  const pct=Math.round((count/6)*100);
+  const count=myCheckins.length,pct=Math.round((count/6)*100);
   document.getElementById('home-progress-label').textContent=`${count} de 6 treinos`;
   document.getElementById('home-progress-pct').textContent=pct+'%';
   document.getElementById('home-progress-bar').style.width=pct+'%';
@@ -800,9 +667,7 @@ function updateHomeProgress(){
   for(let i=0;i<6;i++)dots[i].className='week-dot'+(i<count?' done':'');
 }
 
-// ============================================================
-// TREINO
-// ============================================================
+// ===== TREINO =====
 const WK={
   segunda:{label:'Quadríceps',perda:{A:[{n:'Agachamento livre',d:'4x15 · 60s · carga moderada'},{n:'Leg Press 45°',d:'4x15 · 60s · amplitude total'},{n:'Cadeira extensora',d:'3x20 · 45s · contração no topo'},{n:'Agachamento sumô',d:'3x15 · 60s · pé bem aberto'},{n:'Wall sit',d:'3x40s · 30s descanso'}],B:[{n:'Agachamento búlgaro',d:'4x12 cada · 60s'},{n:'Agachamento hack',d:'4x15 · 60s'},{n:'Step-up c/ halteres',d:'3x12 cada · 45s'},{n:'Leg press pés altos',d:'3x20 · 60s'},{n:'Afundo dinâmico',d:'3x12 · dropset'}]},massa:{A:[{n:'Agachamento livre',d:'5x5 · 2-3min · carga pesada'},{n:'Leg Press 45°',d:'4x10 · 90s'},{n:'Cadeira extensora',d:'4x12 · 75s · falha'},{n:'Agachamento hack',d:'3x10 · 90s'},{n:'Búlgaro pesado',d:'3x8 · 90s'}],B:[{n:'Agachamento frontal',d:'5x5 · 3min'},{n:'Leg press uni',d:'4x10 cada · 90s'},{n:'Leg press c/ pausa 2s',d:'3x8 · 2min'},{n:'Extensora pesada',d:'4x10 · 75s'},{n:'Jefferson squat',d:'3x8 · 90s'}]},manutencao:{A:[{n:'Agachamento livre',d:'3x12 · 75s'},{n:'Leg Press 45°',d:'3x12 · 75s'},{n:'Cadeira extensora',d:'3x15 · 60s'},{n:'Afundo alternado',d:'3x10 · 60s'},{n:'Agachamento sumô',d:'2x15 · 60s'}],B:[{n:'Agachamento goblet',d:'3x12 · 60s'},{n:'Leg Press estreito',d:'3x12 · 60s'},{n:'Step-up',d:'3x10 · 60s'},{n:'Extensora uni',d:'2x15 · 45s'},{n:'Wall sit',d:'3x30s'}]}},
   terca:{label:'Costas + Bíceps',perda:{A:[{n:'Remada curvada',d:'4x15 · 60s'},{n:'Puxada frontal',d:'4x15 · 60s'},{n:'Remada cavalinho',d:'3x20 · 45s'},{n:'Rosca direta',d:'3x20 · 45s'},{n:'Rosca martelo',d:'3x15 · 45s'}],B:[{n:'Remada serrote',d:'4x15 · 60s'},{n:'Puxada fechada',d:'4x15 · 60s'},{n:'Remada invertida',d:'3x20 · 45s'},{n:'Rosca concentrada',d:'3x15 · 45s'},{n:'Rosca 21',d:'3x21 · 60s'}]},massa:{A:[{n:'Barra fixa',d:'5x6 · 2min'},{n:'Remada barra T',d:'4x8 · 90s'},{n:'Remada serrote',d:'4x10 · 75s'},{n:'Rosca barra W',d:'4x8 · 90s'},{n:'Rosca Scott',d:'3x10 · 75s'}],B:[{n:'Remada pronada',d:'5x6 · 2-3min'},{n:'Puxada aberta',d:'4x10 · 90s'},{n:'Pullover',d:'3x10 · 90s'},{n:'Rosca alternada',d:'4x8 · 75s'},{n:'Rosca cabo',d:'3x12 · 60s'}]},manutencao:{A:[{n:'Remada curvada',d:'3x12 · 75s'},{n:'Puxada frontal',d:'3x12 · 75s'},{n:'Remada cavalinho',d:'3x12 · 60s'},{n:'Rosca direta',d:'3x12 · 60s'},{n:'Rosca martelo',d:'2x12 · 60s'}],B:[{n:'Remada serrote',d:'3x12 · 60s'},{n:'Puxada fechada',d:'3x12 · 60s'},{n:'Barra assistida',d:'3x10 · 75s'},{n:'Rosca Scott',d:'3x10 · 60s'},{n:'Rosca concentrada',d:'2x12 · 45s'}]}},
@@ -828,24 +693,19 @@ function selectWorkoutPlan(plan,btn){
   document.getElementById('phase-tag').style.display=isC?'none':'inline-block';
   renderEx();
 }
-
 function setDay(btn,day,label){
   document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');currentDay=day;
   document.getElementById('treino-day-title').textContent=label;
   document.getElementById('home-today-muscle').textContent=label;
-  const sel=document.getElementById('ex-day');if(sel)sel.value=day;
-  renderEx();
+  const sel=document.getElementById('ex-day');if(sel)sel.value=day;renderEx();
 }
-
 function togglePhase(){
   phase=phase==='A'?'B':'A';
-  const t=document.getElementById('phase-tag');
-  t.textContent='Fase '+phase;t.className='tag '+(phase==='A'?'tag-amber':'tag-green');
+  const t=document.getElementById('phase-tag');t.textContent='Fase '+phase;t.className='tag '+(phase==='A'?'tag-amber':'tag-green');
   checked={};renderEx();
 }
 function resetExercises(){checked={};renderEx();}
-
 function renderEx(){
   const el=document.getElementById('exercise-list');
   if(wPlan==='custom'){
@@ -858,21 +718,14 @@ function renderEx(){
   const v=day[wPlan]||day['manutencao'];const exs=v[phase]||v['A'];
   el.innerHTML=exs.map((ex,i)=>{const k=currentDay+'_'+wPlan+'_'+phase+'_'+i,done=!!checked[k];return `<div class="exercise-item"><div class="ex-num">${i+1}</div><div class="ex-info"><div class="ex-name" style="${done?'text-decoration:line-through;color:var(--text-muted)':''}">${ex.n}</div><div class="ex-detail">${ex.d}</div></div><div class="ex-done${done?' checked':''}" onclick="toggleEx('${k}')">${done?'✓':''}</div></div>`;}).join('');
 }
-
 function toggleEx(k){checked[k]=!checked[k];renderEx();}
-
 function addCustomEx(){
-  const day=document.getElementById('ex-day').value;
-  const n=document.getElementById('ex-name').value.trim();
-  const s=document.getElementById('ex-sets').value.trim();
-  const d=document.getElementById('ex-detail').value.trim();
+  const day=document.getElementById('ex-day').value,n=document.getElementById('ex-name').value.trim(),s=document.getElementById('ex-sets').value.trim(),d=document.getElementById('ex-detail').value.trim();
   if(!n||!s){alert('Preencha nome e séries!');return;}
   cWorkouts[day].push({n,s,d});
   ['ex-name','ex-sets','ex-detail'].forEach(id=>document.getElementById(id).value='');
   closeModal(null,'modal-add-ex');
-  const dkeys=['segunda','terca','quarta','quinta','sexta','sabado'];
-  const dlabels=['Quadríceps','Costas + Bíceps','Glúteos','Tríceps + Peito','Posteriores','Ombro + Abdominal'];
-  const idx=dkeys.indexOf(day);
+  const dkeys=['segunda','terca','quarta','quinta','sexta','sabado'],dlabels=['Quadríceps','Costas + Bíceps','Glúteos','Tríceps + Peito','Posteriores','Ombro + Abdominal'],idx=dkeys.indexOf(day);
   if(idx>=0){document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.day-btn')[idx].classList.add('active');currentDay=day;document.getElementById('treino-day-title').textContent=dlabels[idx];}
   renderEx();
 }
@@ -886,7 +739,6 @@ function setDietPlan(plan,card){
   document.getElementById('custom-macro-btn').style.display=plan==='custom'?'block':'none';
   renderMeals();
 }
-
 function renderMeals(){
   if(dPlan==='custom'){
     document.getElementById('m-kcal').textContent=cMacros.kcal||'—';
@@ -905,12 +757,8 @@ function renderMeals(){
   document.getElementById('dieta-sub').textContent='Plano: '+diet.label;
   document.getElementById('meal-list').innerHTML=diet.meals.map(m=>`<div class="meal-item"><div class="meal-time-box"><div class="meal-time">${m.time}</div></div><div style="flex:1"><div class="meal-name">${m.name}</div><div class="meal-cal">${m.desc} · <strong>${m.cal} kcal</strong></div></div><div style="color:var(--text-muted);font-size:16px;margin-left:auto">›</div></div>`).join('');
 }
-
 function addMeal(){
-  const name=document.getElementById('meal-name').value.trim();
-  const desc=document.getElementById('meal-desc').value.trim();
-  const cal=parseInt(document.getElementById('meal-cal').value)||0;
-  const time=document.getElementById('meal-time').value;
+  const name=document.getElementById('meal-name').value.trim(),desc=document.getElementById('meal-desc').value.trim(),cal=parseInt(document.getElementById('meal-cal').value)||0,time=document.getElementById('meal-time').value;
   if(!name){alert('Digite o nome da refeição!');return;}
   customMeals.push({name,desc,cal,time});
   ['meal-name','meal-desc','meal-cal','meal-time'].forEach(id=>document.getElementById(id).value='');
@@ -920,9 +768,7 @@ function addMeal(){
 }
 function removeMeal(idx){customMeals.splice(idx,1);renderMeals();}
 function saveMacros(){
-  const k=parseInt(document.getElementById('inp-kcal').value)||0;
-  const p=document.getElementById('inp-prot').value;
-  const c=document.getElementById('inp-carb').value;
+  const k=parseInt(document.getElementById('inp-kcal').value)||0,p=document.getElementById('inp-prot').value,c=document.getElementById('inp-carb').value;
   cMacros={kcal:k,prot:p?p+'g':'—',carb:c?c+'g':'—'};
   closeModal(null,'modal-macros');renderMeals();
 }
